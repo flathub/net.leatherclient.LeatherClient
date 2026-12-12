@@ -28,7 +28,7 @@ modules:
     sources:
       - type: archive
         url: https://github.com/Leather-Client/version/releases/download/v1.2.0/leather-client-flatpak-1.2.0-x86_64.tar.gz
-        sha256: 8a4ccf22a1203efef3fc6606ccf0890920c9405f2aca0422b9af7896c15c70a1
+        sha256: c0be9940c0cb6273590af7ac0346352d69dcf5b2a983e56ee162c43efaf43906
       - type: file
         url: https://github.com/Leather-Client/version/releases/download/v1.2.0/net.leatherclient.LeatherClient.desktop
         sha256: f0fe0b063cee3c0604747d5d731357f6cc2e990487dded56a306adf8b10bd3bc
