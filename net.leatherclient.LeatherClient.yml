@@ -3,6 +3,8 @@ runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
 command: leather-client
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
 finish-args:
   - --share=ipc
   - --share=network
@@ -17,21 +19,37 @@ finish-args:
 modules:
   - name: leather-client
     buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/leather-client/cargo
+        CARGO_NET_OFFLINE: 'true'
     build-commands:
-      - install -Dm755 leather-client /app/bin/leather-client
-      - mkdir -p '/app/lib/Leather Client'
-      - cp -a libs/. /app/lib/
-      - cp -a resources/. '/app/lib/Leather Client/'
-      - install -Dm644 icon.png /app/share/icons/hicolor/512x512/apps/net.leatherclient.LeatherClient.png
+      - cargo build --release --locked --offline -p leather-ui --manifest-path Launch/Cargo.toml
+      - install -Dm755 Launch/target/release/leather-ui /app/bin/leather-client
+      - mkdir -p '/app/lib/Leather Client/assets/mods/1.8.9' '/app/lib/Leather Client/assets/mods/1.21.1' '/app/lib/Leather Client/assets/mods/26.2' '/app/lib/Leather Client/assets/mods/bridge' '/app/lib/Leather Client/assets/backround'
+      - install -Dm644 LICENSE.txt '/app/lib/Leather Client/LICENSE.txt'
+      - install -Dm644 LICENSE.txt /app/share/licenses/net.leatherclient.LeatherClient/LICENSE.txt
+      - install -Dm644 THIRD_PARTY_NOTICES.md '/app/lib/Leather Client/THIRD_PARTY_NOTICES.md'
+      - install -Dm644 assets/mods/1.8.9/LeatherCompanion.jar '/app/lib/Leather Client/assets/mods/1.8.9/LeatherCompanion.jar'
+      - install -Dm644 assets/mods/1.21.1/LeatherCompanion.jar '/app/lib/Leather Client/assets/mods/1.21.1/LeatherCompanion.jar'
+      - install -Dm644 assets/mods/26.2/LeatherCompanion.jar '/app/lib/Leather Client/assets/mods/26.2/LeatherCompanion.jar'
+      - install -Dm644 assets/mods/bridge/LeatherBridge-1.8.9.jar '/app/lib/Leather Client/assets/mods/bridge/LeatherBridge-1.8.9.jar'
+      - install -Dm644 assets/mods/bridge/LeatherBridge.jar '/app/lib/Leather Client/assets/mods/bridge/LeatherBridge.jar'
+      - install -Dm644 assets/mods/bridge/LeatherBridge-26.2.jar '/app/lib/Leather Client/assets/mods/bridge/LeatherBridge-26.2.jar'
+      - install -Dm644 assets/mods/versions.json '/app/lib/Leather Client/assets/mods/versions.json'
+      - cp assets/backround/*.png '/app/lib/Leather Client/assets/backround/'
+      - install -Dm644 Launch/packaging/linux/icon-512.png /app/share/icons/hicolor/512x512/apps/net.leatherclient.LeatherClient.png
       - install -Dm644 net.leatherclient.LeatherClient.desktop /app/share/applications/net.leatherclient.LeatherClient.desktop
       - install -Dm644 net.leatherclient.LeatherClient.metainfo.xml /app/share/metainfo/net.leatherclient.LeatherClient.metainfo.xml
     sources:
       - type: archive
-        url: https://github.com/Leather-Client/version/releases/download/v1.2.0/leather-client-flatpak-1.2.0-x86_64.tar.gz
-        sha256: c0be9940c0cb6273590af7ac0346352d69dcf5b2a983e56ee162c43efaf43906
+        url: https://github.com/leatherclient/leatherclient/archive/refs/tags/v1.2.3.tar.gz
+        sha256: f4b94ec0e5c3ff3fd17e9034a10d8a6d123d793c27f4dd51f20efc2802c4a3f1
       - type: file
-        url: https://github.com/Leather-Client/version/releases/download/v1.2.0/net.leatherclient.LeatherClient.desktop
+        url: https://github.com/Leather-Client/version/releases/download/v1.2.3/net.leatherclient.LeatherClient.desktop
         sha256: f0fe0b063cee3c0604747d5d731357f6cc2e990487dded56a306adf8b10bd3bc
       - type: file
-        url: https://github.com/Leather-Client/version/releases/download/v1.2.0/net.leatherclient.LeatherClient.metainfo.xml
-        sha256: 18b232ff50a5000015a595b3ca1e1a9b87451f347281d49b2225a38dab3fb3e5
+        url: https://github.com/Leather-Client/version/releases/download/v1.2.3/net.leatherclient.LeatherClient.metainfo.xml
+        sha256: bcefe1388fa9dba55118088a276a25622fab48429385893058c3d91822bc19ca
+      - cargo-sources.json
